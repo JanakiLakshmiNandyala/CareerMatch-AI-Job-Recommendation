@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerMatch | Your Career, Matched</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="brand-mark">C</span> career<span>match</span></a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <a class="nav-link d-none d-sm-block" href="#how-it-works">How it works</a>
+        <span class="nav-user" id="navUser">Guest mode</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <section class="hero-panel mb-4 mb-lg-5">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT CAREER STARTS HERE</span>
+        <h1>Make your skills<br><span>work for you.</span></h1>
+        <p>Upload your resume. Discover roles that fit your strengths. Find out what to learn next.</p>
+        <a class="btn btn-light hero-btn" href="#workspace">Explore your dashboard <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-top"><span class="mini-icon">✦</span><div><b>Smart matching</b><small>Skills meet opportunity</small></div></div>
+        <div class="profile-graphic"><div class="profile-head"></div><div class="profile-body"></div><div class="sparkle">✦</div></div>
+        <div class="floating-card card-bottom"><span class="check-icon">✓</span><div><b>Career ready</b><small>One step at a time</small></div></div>
+      </div>
+    </section>
+
+    <div id="alertBox" aria-live="polite"></div>
+
+    <section id="workspace" class="section-heading">
+      <div><span class="section-kicker">GET STARTED</span><h2>Your career workspace</h2><p>Set up your profile and let CareerMatch do the sorting.</p></div>
+      <div class="secure-note">🔒 Your resume stays in this project database</div>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <section class="panel-card h-100">
+          <div class="panel-title"><div class="title-icon purple">♙</div><div><h3>Welcome aboard</h3><p>Create an account or sign in</p></div></div>
+          <div class="form-floating mb-3">
+            <input id="name" class="form-control" placeholder="Full name">
+            <label for="name">Full name (for registration)</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input id="email" type="email" class="form-control" placeholder="Email address">
+            <label for="email">Email address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input id="password" type="password" class="form-control" placeholder="Password">
+            <label for="password">Password (minimum 6 characters)</label>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary flex-fill" onclick="register()">Create account</button>
+            <button class="btn btn-outline-primary flex-fill" onclick="login()">Sign in</button>
+          </div>
+          <div class="logged-status mt-3" id="userStatus">○ Not signed in yet</div>
+        </section>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="panel-card h-100 upload-panel">
+          <div class="panel-title"><div class="title-icon green">⇧</div><div><h3>Resume analysis</h3><p>Let your experience speak for itself</p></div></div>
+          <label class="upload-zone" for="resume">
+            <div class="upload-symbol">↑</div>
+            <strong>Choose your resume PDF</strong>
+            <span>Click to browse · PDF format · Up to 5 MB</span>
+            <input id="resume" type="file" accept="application/pdf" onchange="showSelectedFile()">
+            <small id="selectedFile" class="selected-file">No file selected</small>
+          </label>
+          <button class="btn btn-success w-100 mt-3" onclick="uploadResume()">Analyze my resume <span>→</span></button>
+          <div id="skillArea" class="skills-result mt-3"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="recommend-section mt-5">
+      <div class="section-heading align-items-end">
+        <div><span class="section-kicker">PERSONALIZED FOR YOU</span><h2>Career recommendations</h2><p>Roles ranked by how closely your skills match.</p></div>
+        <button class="btn btn-dark refresh-btn" onclick="getRecommendations()">✦ Find my matches</button>
+      </div>
+      <div id="recommendations" class="row g-3">
+        <div class="col-12"><div class="empty-state"><div class="empty-icon">✧</div><h3>Your next opportunity is waiting</h3><p>Sign in and upload your resume to see your job matches here.</p></div></div>
+      </div>
+    </section>
+
+    <section class="mt-5" id="how-it-works">
+      <div class="section-heading"><div><span class="section-kicker">EXPLORE POSSIBILITIES</span><h2>Roles you can aim for</h2><p>Explore sample job paths and the skills they commonly require.</p></div></div>
+      <div id="jobs" class="row g-3"></div>
+    </section>
+
+    <section class="steps-strip mt-5">
+      <div><span>01</span><b>Upload</b><small>Add your PDF resume</small></div>
+      <div><span>02</span><b>Analyze</b><small>Discover your skills</small></div>
+      <div><span>03</span><b>Match</b><small>Explore relevant roles</small></div>
+      <div><span>04</span><b>Grow</b><small>Close your skill gaps</small></div>
+    </section>
+  </main>
+
+  <footer><div class="container d-flex flex-wrap justify-content-between gap-2"><span class="footer-brand">career<span>match</span></span><span>Built to help you take your next career step.</span><span>© 2026 CareerMatch</span></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
